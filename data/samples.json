@@ -1,0 +1,163 @@
+{
+  "disclaimer": "Every parcel in this file is synthetic demo data. The PINs, amounts, and receipts do not identify a real property, owner, or taxpayer.",
+  "parcels": [
+    {
+      "id": "sample-a",
+      "label": "Sample A — rollback plus senior credit",
+      "pin": "00-000-00-00-00-0-00-001",
+      "propertyClass": "Real Estate Residential (sample)",
+      "note": "A 2023 assessment increase above the 15% cap, later rolled back, with a Senior Tax Credit on the 2026 bill. The 2026 rollback installment has posted.",
+      "assessed": { "2022": 40000, "2023": 52000 },
+      "yearCols": { "2025": "Y2025", "2026": "Y2026" },
+      "exemptions": [
+        { "Descr": "Senior Tax Credit", "Y2025": "$500.00", "Y2026": "$600.00" }
+      ],
+      "history": [
+        {
+          "TaxYear": "2026",
+          "ReceiptNumber": "B26.SAMP-INST",
+          "Amount": "-1215.00",
+          "EffPayDate": "10/15/2026"
+        },
+        {
+          "TaxYear": "2024",
+          "ReceiptNumber": "SAMP-2024",
+          "Amount": "-6150.00",
+          "EffPayDate": "12/20/2024"
+        },
+        {
+          "TaxYear": "2024",
+          "ReceiptNumber": "SAMP-2024",
+          "Amount": "6150.00",
+          "EffPayDate": "12/20/2024"
+        },
+        {
+          "TaxYear": "2024",
+          "ReceiptNumber": "B26.SAMP-2024",
+          "Amount": "-4305.00",
+          "EffPayDate": "06/01/2026"
+        },
+        {
+          "TaxYear": "2023",
+          "ReceiptNumber": "SAMP-2023",
+          "Amount": "-6000.00",
+          "EffPayDate": "12/18/2023"
+        },
+        {
+          "TaxYear": "2023",
+          "ReceiptNumber": "SAMP-2023",
+          "Amount": "6000.00",
+          "EffPayDate": "12/18/2023"
+        },
+        {
+          "TaxYear": "2023",
+          "ReceiptNumber": "B26.SAMP-2023",
+          "Amount": "-4200.00",
+          "EffPayDate": "06/01/2026"
+        }
+      ],
+      "expected": {
+        "overpaid2023": 1800,
+        "overpaid2024": 1845,
+        "rollbackTotal": 3645,
+        "perYear": 1215,
+        "senior2026": 600,
+        "bill2026Total": 1815,
+        "percentIncrease": 30,
+        "flags": ["POSTED"]
+      }
+    },
+    {
+      "id": "sample-b",
+      "label": "Sample B — rollback not yet posted on the 2026 bill",
+      "pin": "00-000-00-00-00-0-00-002",
+      "propertyClass": "Real Estate Residential (sample)",
+      "note": "Same rollback math as a typical adjusted bill, but the first of the three installments has not posted yet. No Senior Tax Credit.",
+      "assessed": { "2022": 36000, "2023": 45000 },
+      "yearCols": { "2025": "Y2025", "2026": "Y2026" },
+      "exemptions": [],
+      "history": [
+        {
+          "TaxYear": "2024",
+          "ReceiptNumber": "SAMP-B-2024",
+          "Amount": "-4800.00",
+          "EffPayDate": "12/22/2024"
+        },
+        {
+          "TaxYear": "2024",
+          "ReceiptNumber": "SAMP-B-2024",
+          "Amount": "4800.00",
+          "EffPayDate": "12/22/2024"
+        },
+        {
+          "TaxYear": "2024",
+          "ReceiptNumber": "B26.SAMP-B-2024",
+          "Amount": "-3360.00",
+          "EffPayDate": "07/01/2026"
+        },
+        {
+          "TaxYear": "2023",
+          "ReceiptNumber": "SAMP-B-2023",
+          "Amount": "-4650.00",
+          "EffPayDate": "12/19/2023"
+        },
+        {
+          "TaxYear": "2023",
+          "ReceiptNumber": "SAMP-B-2023",
+          "Amount": "4650.00",
+          "EffPayDate": "12/19/2023"
+        },
+        {
+          "TaxYear": "2023",
+          "ReceiptNumber": "B26.SAMP-B-2023",
+          "Amount": "-3255.00",
+          "EffPayDate": "07/01/2026"
+        }
+      ],
+      "expected": {
+        "overpaid2023": 1395,
+        "overpaid2024": 1440,
+        "rollbackTotal": 2835,
+        "perYear": 945,
+        "senior2026": 0,
+        "bill2026Total": 945,
+        "percentIncrease": 25,
+        "flags": ["NOT_POSTED_YET", "NO_SENIOR_2026"]
+      }
+    },
+    {
+      "id": "sample-c",
+      "label": "Sample C — increase within the 15% cap, no rollback",
+      "pin": "00-000-00-00-00-0-00-003",
+      "propertyClass": "Real Estate Residential (sample)",
+      "note": "The 2023 assessed value rose 12%, which is within the 15% cap, so no rollback adjustment appears in Payment History.",
+      "assessed": { "2022": 50000, "2023": 56000 },
+      "yearCols": { "2025": "Y2025", "2026": "Y2026" },
+      "exemptions": [],
+      "history": [
+        {
+          "TaxYear": "2024",
+          "ReceiptNumber": "SAMP-C-2024",
+          "Amount": "-3900.00",
+          "EffPayDate": "12/28/2024"
+        },
+        {
+          "TaxYear": "2023",
+          "ReceiptNumber": "SAMP-C-2023",
+          "Amount": "-3750.00",
+          "EffPayDate": "12/21/2023"
+        }
+      ],
+      "expected": {
+        "overpaid2023": 0,
+        "overpaid2024": 0,
+        "rollbackTotal": 0,
+        "perYear": 0,
+        "senior2026": 0,
+        "bill2026Total": 0,
+        "percentIncrease": 12,
+        "flags": ["NO_ROLLBACK", "NO_SENIOR_2026", "WITHIN_CAP"]
+      }
+    }
+  ]
+}

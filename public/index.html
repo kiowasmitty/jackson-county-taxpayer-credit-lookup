@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jackson County Taxpayer Credit Lookup (Unofficial demo)</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Jackson County Taxpayer Credit Lookup</h1>
+      <p class="lede">An unofficial demo that shows how 2023/2024 assessment rollback credits and the 2026 Senior Tax Credit are figured from a payment record.</p>
+    </header>
+    <p class="banner" id="disclaimer">This page uses synthetic sample parcels only. It is not an official Jackson County site and it does not look up real accounts.</p>
+
+    <h2>Try a sample parcel</h2>
+    <div class="samples" id="samples"></div>
+    <div class="result hidden" id="result"></div>
+
+    <form class="manual" id="manual-form">
+      <h2>Run the math yourself</h2>
+      <p class="note">Enter an original payment and the corrected tax from a bill. No parcel data is sent anywhere.</p>
+      <div class="row">
+        <div>
+          <label for="paid">Original payment</label>
+          <input id="paid" name="paid" type="number" step="0.01" min="0" value="6000" required>
+        </div>
+        <div>
+          <label for="corrected">Corrected tax</label>
+          <input id="corrected" name="corrected" type="number" step="0.01" min="0" value="4200" required>
+        </div>
+        <button type="submit">Calculate overpayment</button>
+      </div>
+      <p id="manual-out"></p>
+    </form>
+
+    <section class="about">
+      <h2>What this is</h2>
+      <p>Jackson County reassesses real property in odd-numbered years. After the 2023 reassessment, some bills were later adjusted under a 15% cap. This demo reconstructs the credit from Payment History: original payment minus corrected tax, for 2023 and 2024. That total is credited in three equal parts on the 2026, 2027, and 2028 bills. A Senior Tax Credit, if present, is a separate line.</p>
+      <p>Always confirm figures on the official Collector site and with Taxpayer Services before relying on them. This tool does not file appeals, give legal advice, or replace official records.</p>
+      <p>Official starting points:</p>
+      <ul>
+        <li><a href="https://mo-jackson.publicaccessnow.com/Collector/TaxSearch.aspx">Jackson County Collector tax search</a></li>
+        <li><a href="https://jacksongov.org/seniortaxcredit">Senior Tax Credit program</a></li>
+        <li><a href="https://publicaccess.jacksongov.org/search/commonsearch.aspx?mode=realprop">Assessment property search</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Unofficial open-source demo. MIT License. Built as a public showcase of work done with Grok Bots.
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
