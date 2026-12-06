@@ -4,11 +4,7 @@ A small, offline demo that shows how Jackson County, Missouri 2023/2024 assessme
 
 This is a public showcase. It ships only synthetic sample parcels. It does not look up real accounts, and it is not an official Jackson County or Collector website. Confirm every figure on the official record before relying on it.
 
-Suggested GitHub path after you create the remote (not created yet):
-
-```text
-https://github.com/[[SEAN: GitHub username]]/jackson-county-taxpayer-credit-lookup
-```
+Public repository: https://github.com/kiowasmitty/jackson-county-taxpayer-credit-lookup
 
 ## What it is
 
