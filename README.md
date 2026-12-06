@@ -112,6 +112,12 @@ Figures above are from public reports and news. Derived rates are labeled as der
 - Resolution 21380 (lead sponsor, adopted August 21, 2023), Legistar Matter 17249: https://jacksonco.legistar.com/LegislationDetail.aspx?ID=17249&GUID=DCCD2B8E-FADA-4095-927D-E5A3992B669F
 - Resolution 21694 (sole sponsor, adopted August 19, 2024), Legistar Matter 18094: https://jacksonco.legistar.com/LegislationDetail.aspx?ID=18094&GUID=D2AE597A-7534-446B-AF3B-E8F9FCF90644
 
+## What's next
+
+This lookup is the public piece of a larger project. I'm building a residential parcel-monitoring and proactive appeal-assistance service. It watches a homeowner's assessed value each year, flags a likely over-assessment early, and helps the owner prepare and file an appeal before deadlines pass, so the low appeal rates shown above stop costing people money.
+
+That platform is still in development, and its code lives in a separate private repository. Reviewers can get access on request: reach me on X at [@kiowasean](https://x.com/kiowasean).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
